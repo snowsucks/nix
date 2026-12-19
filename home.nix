@@ -1,0 +1,43 @@
+{ pkgs, ... }:
+{
+  home.stateVersion = "26.11";
+
+  programs.git = {
+    enable = true;
+    settings.user = { name = "snowmoe"; email = "317636024+snowmoe@users.noreply.github.com"; };
+  };
+
+  programs.zsh = {
+    enable = true;
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
+    historySubstringSearch.enable = true;
+  };
+
+  home.packages = with pkgs; [
+    kitty fzf eza yazi fastfetch tree
+
+    gcc gnumake
+
+    hyprpaper hypridle fuzzel swaynotificationcenter libnotify brightnessctl
+
+    imv mpv vesktop
+  ];
+
+  home.pointerCursor = {
+    package = pkgs.apple-cursor;
+    name = "macOS";
+    size = 24;
+    gtk.enable = true;
+  };
+
+  gtk = {
+    enable = true;
+    theme = { name = "adw-gtk3-dark"; package = pkgs.adw-gtk3; };
+  };
+
+  dconf.settings."org/gnome/desktop/interface" = {
+    color-scheme = "prefer-dark";
+    gtk-theme = "adw-gtk3-dark";
+  };
+}
