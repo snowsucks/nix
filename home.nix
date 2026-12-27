@@ -4,7 +4,7 @@
 
   programs.git = {
     enable = true;
-    settings.user = { name = "snowmoe"; email = "317636024+snowmoe@users.noreply.github.com"; };
+    settings.user = { name = "snowsucks"; email = "317636024+snowsucks@users.noreply.github.com"; };
   };
 
   programs.zsh = {
