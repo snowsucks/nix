@@ -14,6 +14,8 @@
     historySubstringSearch.enable = true;
   };
 
+  fonts.fontconfig.enable = true;
+
   home.packages = with pkgs; [
     kitty fzf eza yazi fastfetch tree
 
@@ -22,6 +24,8 @@
     hyprpaper hypridle fuzzel swaynotificationcenter libnotify brightnessctl
 
     imv mpv vesktop
+
+    noto-fonts nerd-fonts.jetbrains-mono
   ];
 
   home.pointerCursor = {
