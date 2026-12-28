@@ -1,7 +1,10 @@
 { pkgs, inputs, ... }:
 {
   home.stateVersion = "26.11";
-  imports = [ inputs.nixvim.homeModules.nixvim ];
+  imports = [
+    inputs.nixvim.homeModules.nixvim
+    ./zsh
+  ];
 
   programs.git = {
     enable = true;
@@ -11,16 +14,17 @@
     };
   };
 
-  programs.zsh = {
-    enable = true;
-    autosuggestion.enable = true;
-    syntaxHighlighting.enable = true;
-    historySubstringSearch.enable = true;
+  home.sessionVariables = {
+    EDITOR = "nvim";
+    VISUAL = "nvim";
+    PAGER = "less";
+    LESS = "-R -F -i -M";
   };
 
   programs.fzf.enable = true;
   programs.eza = {
     enable = true;
+    git = true;
     extraOptions = [
       "--group-directories-first"
     ];

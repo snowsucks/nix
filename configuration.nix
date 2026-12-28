@@ -45,8 +45,11 @@
     ];
   };
 
-  programs.zsh.enable = true;
-  programs.zsh.enableGlobalCompInit = false;
+  programs.zsh = {
+    enable = true;
+    enableGlobalCompInit = false;
+    promptInit = "";
+  };
 
   # desktop
   services.displayManager.ly.enable = true;
