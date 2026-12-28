@@ -36,8 +36,16 @@
     imports = [ ./nixvim ];
   };
 
+  programs.kitty = {
+    enable = true;
+    font = {
+      name = "JetBrainsMono Nerd Font";
+      size = 12;
+    };
+    themeFile = "gruvbox-dark";
+  };
+
   home.packages = with pkgs; [
-    kitty
     yazi
     fastfetch
     tree
