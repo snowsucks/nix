@@ -1,6 +1,7 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
   home.stateVersion = "26.11";
+  imports = [ inputs.nixvim.homeModules.nixvim ];
 
   programs.git = {
     enable = true;
@@ -23,6 +24,12 @@
     extraOptions = [
       "--group-directories-first"
     ];
+  };
+
+  programs.nixvim = {
+    enable = true;
+    defaultEditor = true;
+    imports = [ ./nixvim ];
   };
 
   home.packages = with pkgs; [
