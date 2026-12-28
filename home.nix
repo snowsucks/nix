@@ -17,12 +17,16 @@
     historySubstringSearch.enable = true;
   };
 
-  fonts.fontconfig.enable = true;
+  programs.fzf.enable = true;
+  programs.eza = {
+    enable = true;
+    extraOptions = [
+      "--group-directories-first"
+    ];
+  };
 
   home.packages = with pkgs; [
     kitty
-    fzf
-    eza
     yazi
     fastfetch
     tree
@@ -46,6 +50,10 @@
     noto-fonts
     nerd-fonts.jetbrains-mono
   ];
+
+  fonts.fontconfig.enable = true;
+
+  # for eyes
 
   home.pointerCursor = {
     enable = true;
