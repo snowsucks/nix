@@ -4,7 +4,10 @@
 
   programs.git = {
     enable = true;
-    settings.user = { name = "snowsucks"; email = "317636024+snowsucks@users.noreply.github.com"; };
+    settings.user = {
+      name = "snowsucks";
+      email = "317636024+snowsucks@users.noreply.github.com";
+    };
   };
 
   programs.zsh = {
@@ -17,15 +20,31 @@
   fonts.fontconfig.enable = true;
 
   home.packages = with pkgs; [
-    kitty fzf eza yazi fastfetch tree
+    kitty
+    fzf
+    eza
+    yazi
+    fastfetch
+    tree
+    ripgrep
+    fd
 
-    gcc gnumake
+    gcc
+    gnumake
 
-    hyprpaper hypridle fuzzel swaynotificationcenter libnotify brightnessctl
+    hyprpaper
+    hypridle
+    fuzzel
+    swaynotificationcenter
+    libnotify
+    brightnessctl
 
-    imv mpv vesktop
+    imv
+    mpv
+    vesktop
 
-    noto-fonts nerd-fonts.jetbrains-mono
+    noto-fonts
+    nerd-fonts.jetbrains-mono
   ];
 
   home.pointerCursor = {
@@ -38,7 +57,10 @@
 
   gtk = {
     enable = true;
-    theme = { name = "adw-gtk3-dark"; package = pkgs.adw-gtk3; };
+    theme = {
+      name = "adw-gtk3-dark";
+      package = pkgs.adw-gtk3;
+    };
   };
 
   dconf.settings."org/gnome/desktop/interface" = {
