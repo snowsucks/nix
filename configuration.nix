@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 # an unqualified declaration writer wrote this
 
@@ -17,9 +22,16 @@
   time.timeZone = "Europe/London";
 
   # nix
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   nix.settings.auto-optimise-store = true;
-  nix.gc = { automatic = true; dates = "weekly"; options = "--delete-older-than 14d"; };
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
   nixpkgs.config.allowUnfree = true;
 
   # user
@@ -63,7 +75,7 @@
     enableSSHSupport = true;
     pinentryPackage = pkgs.pinentry-curses;
   };
-  
+
   # sshhhhh!!!
   services.openssh = {
     enable = true;
@@ -75,10 +87,9 @@
 
   environment.systemPackages = with pkgs; [
     wget
-    neovim
+    vim
   ];
 
   system.stateVersion = "26.05";
 
 }
-
